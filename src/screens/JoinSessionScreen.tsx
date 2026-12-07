@@ -58,14 +58,20 @@ export default function JoinSessionScreen() {
 
       const sessionDoc = snapshot.docs[0];
       const sessionData = sessionDoc.data();
+      const sessionId = sessionDoc.id;
+
+      if (sessionData.memberA?.name === name.trim()) {
+        await SecureStore.setItemAsync('sessionId', sessionId);
+        await SecureStore.setItemAsync('memberId', 'memberA');
+        navigation.replace('Home');
+        return;
+      }
 
       if (sessionData.memberB !== null) {
         setCodeError('Esta sessão já está completa.');
         setLoading(false);
         return;
       }
-
-      const sessionId = sessionDoc.id;
 
       await updateDoc(doc(db, 'sessions', sessionId), {
         memberB: { name: name.trim(), score: 0 },

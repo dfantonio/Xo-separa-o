@@ -44,5 +44,13 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    env: {
+      VITE_FIREBASE_API_KEY: 'test-api-key',
+      VITE_FIREBASE_AUTH_DOMAIN: 'duotidy-test.firebaseapp.com',
+      VITE_FIREBASE_PROJECT_ID: 'duotidy-test',
+      VITE_FIREBASE_APP_ID: '1:0:web:test',
+      VITE_APP_URL: 'http://localhost:5173',
+      VITE_SITE_URL: 'http://localhost:4321',
+    },
   },
 });

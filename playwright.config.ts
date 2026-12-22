@@ -13,5 +13,14 @@ export default defineConfig({
     url: 'http://127.0.0.1:5173',
     reuseExistingServer: true,
     timeout: 60_000,
+    env: {
+      VITE_FIREBASE_API_KEY: 'fake-api-key',
+      VITE_FIREBASE_AUTH_DOMAIN: 'duotidy-997d4.firebaseapp.com',
+      VITE_FIREBASE_PROJECT_ID: 'duotidy-997d4',
+      VITE_FIREBASE_APP_ID: '1:0:web:test',
+      VITE_APP_URL: 'http://127.0.0.1:5173',
+      VITE_SITE_URL: 'http://localhost:4321',
+      VITE_USE_EMULATORS: 'true',
+    },
   },
 });

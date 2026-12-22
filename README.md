@@ -1,6 +1,6 @@
 # DuoTidy
 
-Web PWA (mobile-first) para casais dividirem as tarefas da casa, pontuar por dificuldade e competir num ranking mensal. Sucessor web do app Expo `Xô Separação` (preservado em `legacy/` e no histórico do git).
+Web PWA (mobile-first) para casais dividirem as tarefas da casa, pontuar por dificuldade e competir num ranking mensal. Sucessor web do app Expo `Xô Separação` (cópia local em `legacy/`, gitignored, e no histórico do git).
 
 - **Landing (indexável):** https://duotidy-landing.web.app — EN na raiz, PT-BR em `/pt/`
 - **App (noindex):** https://duotidy-app.web.app
@@ -51,7 +51,7 @@ e2e/          Playwright: tasks, leaderboard, a11y/responsividade
 scripts/      check-i18n, check-pwa, auth-smoke, group-smoke, prod-e2e-smoke, backup-firestore
 docs/         RUNBOOK.md (deploy/rollback/backup/quotas), LAUNCH.md (checklist, limites, KPIs)
 .omp/skills/  Skills locais do projeto (convenções, domínio, regras, tokens, i18n, SEO/LLM)
-legacy/       App Expo antigo (gitignored; histórico no git)
+legacy/       App Expo antigo (pasta local gitignored; código no histórico do git)
 PLAN.md       Plano mestre: arquitetura, modelo de dados, etapas 0–12, decisões e backlog
 firebase.json / .firebaserc / firestore.rules / firestore.indexes.json
 ```
@@ -140,7 +140,7 @@ Limites conhecidos e KPIs iniciais: `docs/LAUNCH.md`.
 - O emulador usa projeto `duotidy-997d4` (`.firebaserc`) e `tests/rules` limpa o Firestore do emulator entre arquivos.
 - Não há backend: qualquer feature nova de dados precisa entrar em `firestore.rules` + teste em `tests/rules` (ver skill `duotidy-firebase-rules`).
 - Toda string de UI/metadata vai para os catálogos `en` e `pt-BR`; `pnpm i18n:check` é gate (ver skill `duotidy-i18n-check`).
-- Append no root `README.md` é o único doc duplicado: `legacy/README.md` é o app Expo antigo, mantido só como referência histórica.
+- `legacy/README.md` (local, gitignored) é o README do app Expo antigo, mantido só como referência histórica.
 
 ## Referências do projeto
 

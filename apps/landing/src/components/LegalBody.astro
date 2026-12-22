@@ -1,0 +1,32 @@
+---
+import type { Locale } from '../i18n';
+import { translator } from '../i18n';
+import { SUPPORT_URL } from '../env';
+
+interface Props {
+  locale: Locale;
+  prefix: 'privacy' | 'terms';
+  sectionCount: number;
+  titleKey: string;
+}
+const { locale, prefix, sectionCount, titleKey } = Astro.props;
+const t = translator(locale);
+---
+<section class="wrap section">
+  <h1>{t(titleKey)}</h1>
+  <p class="notice">{t('common.lastUpdated')}</p>
+  <div class="prose">
+    {Array.from({ length: sectionCount }, (_, index) => index + 1).map((n) => (
+      <>
+        <h2>{t(`${prefix}.s${n}Title`)}</h2>
+        <p>{t(`${prefix}.s${n}Body`)}</p>
+      </>
+    ))}
+  </div>
+  <div class="actions mt-5">
+    <a class="btn btn-secondary" href={SUPPORT_URL} rel="noopener noreferrer" target="_blank">
+      {t('common.supportLink')}
+    </a>
+    <a href={locale === 'pt-BR' ? '/pt/' : '/'}>{t('common.backHome')}</a>
+  </div>
+</section>

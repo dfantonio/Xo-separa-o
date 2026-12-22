@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      VITE_FIREBASE_API_KEY: fake-api-key
+      VITE_FIREBASE_AUTH_DOMAIN: duotidy-997d4.firebaseapp.com
+      VITE_FIREBASE_PROJECT_ID: duotidy-997d4
+      VITE_FIREBASE_APP_ID: 1:0:web:test
+      VITE_APP_URL: http://localhost:5173
+      VITE_SITE_URL: http://localhost:4321
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 8.15.9
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm i18n:check
+      - run: pnpm build
+      - run: npm install -g firebase-tools
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: pnpm rules:test
+      - run: pnpm auth:smoke
+      - run: pnpm group:smoke
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm pwa:check
+      - run: pnpm e2e

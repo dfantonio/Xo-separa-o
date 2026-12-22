@@ -1,0 +1,33 @@
+---
+import { APP_URL } from '../env';
+import type { Locale } from '../i18n';
+import { localePath, translator } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+const appUrl = APP_URL;
+const faqHref = localePath(locale, 'faq');
+const plansHref = localePath(locale, 'plans');
+---
+<section class="wrap section">
+  <h1>{t('features.title')}</h1>
+  <p class="lead">{t('features.lead')}</p>
+  <ul class="feature-list">
+    <li><h2>{t('features.f1Title')}</h2><p>{t('features.f1Body')}</p></li>
+    <li><h2>{t('features.f2Title')}</h2><p>{t('features.f2Body')}</p></li>
+    <li><h2>{t('features.f3Title')}</h2><p>{t('features.f3Body')}</p></li>
+    <li><h2>{t('features.f4Title')}</h2><p>{t('features.f4Body')}</p></li>
+    <li><h2>{t('features.f5Title')}</h2><p>{t('features.f5Body')}</p></li>
+    <li><h2>{t('features.f6Title')}</h2><p>{t('features.f6Body')}</p></li>
+    <li><h2>{t('features.f7Title')}</h2><p>{t('features.f7Body')}</p></li>
+    <li><h2>{t('features.f8Title')}</h2><p>{t('features.f8Body')}</p></li>
+  </ul>
+  <div class="actions mt-5">
+    <a class="btn btn-primary" href={appUrl}>{t('home.ctaPrimary')}</a>
+    <a href={plansHref}>{t('nav.plans')}</a>
+    <a href={faqHref}>{t('nav.faq')}</a>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+import { APP_URL } from '../env';
+import type { Locale } from '../i18n';
+import { localePath, translator } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+const appUrl = APP_URL;
+const featuresHref = localePath(locale, 'features');
+const guidesHref = localePath(locale, 'guides');
+---
+<section class="wrap section">
+  <h1>{t('howItWorks.title')}</h1>
+  <p class="lead">{t('howItWorks.lead')}</p>
+  <ol class="steps">
+    <li><span class="step-num" aria-hidden="true">1</span><div><h2>{t('howItWorks.step1Title')}</h2><p>{t('howItWorks.step1Body')}</p></div></li>
+    <li><span class="step-num" aria-hidden="true">2</span><div><h2>{t('howItWorks.step2Title')}</h2><p>{t('howItWorks.step2Body')}</p></div></li>
+    <li><span class="step-num" aria-hidden="true">3</span><div><h2>{t('howItWorks.step3Title')}</h2><p>{t('howItWorks.step3Body')}</p></div></li>
+    <li><span class="step-num" aria-hidden="true">4</span><div><h2>{t('howItWorks.step4Title')}</h2><p>{t('howItWorks.step4Body')}</p></div></li>
+    <li><span class="step-num" aria-hidden="true">5</span><div><h2>{t('howItWorks.step5Title')}</h2><p>{t('howItWorks.step5Body')}</p></div></li>
+    <li><span class="step-num" aria-hidden="true">6</span><div><h2>{t('howItWorks.step6Title')}</h2><p>{t('howItWorks.step6Body')}</p></div></li>
+  </ol>
+  <div class="actions mt-5">
+    <a class="btn btn-primary" href={appUrl}>{t('howItWorks.ctaButton')}</a>
+    <a href={featuresHref}>{t('nav.features')}</a>
+    <a href={guidesHref}>{t('nav.guides')}</a>
+  </div>
+</section>

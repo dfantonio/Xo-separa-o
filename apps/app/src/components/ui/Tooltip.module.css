@@ -1,0 +1,40 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted);
+  cursor: pointer;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  width: max-content;
+  max-width: min(220px, calc(100vw - var(--space-5)));
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--background);
+  font-size: var(--text-sm);
+  z-index: 10;
+}
+
+@media (min-width: 640px) {
+  .tooltip {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

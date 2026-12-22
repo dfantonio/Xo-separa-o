@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeaturesBody from '../../components/FeaturesBody.astro';
+import { translator } from '../../i18n';
+import type { Locale } from '../../i18n';
+const locale: Locale = 'pt-BR';
+const t = translator(locale);
+const jsonLd: Record<string, unknown>[] = [];
+---
+
+<BaseLayout locale={locale} page="features" title={t('meta.features.title')} description={t('meta.features.description')} jsonLd={jsonLd}>
+  <FeaturesBody locale={locale} />
+</BaseLayout>

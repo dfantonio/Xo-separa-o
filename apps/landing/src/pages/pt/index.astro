@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeBody from '../../components/HomeBody.astro';
+import { translator } from '../../i18n';
+import { APP_URL, SITE_URL } from '../../env';
+import type { Locale } from '../../i18n';
+const locale: Locale = 'pt-BR';
+const t = translator(locale);
+const appUrl = APP_URL;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'DuoTidy', url: SITE_URL },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'DuoTidy', applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, url: appUrl },
+];
+---
+
+<BaseLayout locale={locale} page="home" title={t('meta.home.title')} description={t('meta.home.description')} jsonLd={jsonLd}>
+  <HomeBody locale={locale} />
+</BaseLayout>

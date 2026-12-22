@@ -1,0 +1,37 @@
+---
+import { APP_URL } from '../env';
+import type { Locale } from '../i18n';
+import { localePath, translator } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+const appUrl = APP_URL;
+const guidesHref = localePath(locale, 'guides');
+---
+<section class="wrap section">
+  <p class="assurance">{t('home.published')}</p>
+  <h1>{t('guideFair.title')}</h1>
+  <p class="lead">{t('guideFair.lead')}</p>
+  <div class="prose">
+    <h2>{t('guideFair.h1Title')}</h2>
+    <p>{t('guideFair.h1Body')}</p>
+    <h2>{t('guideFair.h2Title')}</h2>
+    <p>{t('guideFair.h2Body')}</p>
+    <h2>{t('guideFair.h3Title')}</h2>
+    <p>{t('guideFair.h3Body')}</p>
+    <h2>{t('guideFair.h4Title')}</h2>
+    <p>{t('guideFair.h4Body')}</p>
+    <h2>{t('guideFair.h5Title')}</h2>
+    <p>{t('guideFair.h5Body')}</p>
+  </div>
+  <div class="cta-band mt-6">
+    <div>
+      <h2>{t('guideFair.ctaTitle')}</h2>
+    </div>
+    <a class="btn" href={appUrl}>{t('guideFair.ctaButton')}</a>
+  </div>
+  <p class="mt-4"><a href={guidesHref}>{t('common.backHome')}</a></p>
+</section>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqBody from '../../components/FaqBody.astro';
+import { translator } from '../../i18n';
+import type { Locale } from '../../i18n';
+const locale: Locale = 'pt-BR';
+const t = translator(locale);
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Array.from({ length: 11 }, (_, i) => i + 1).map((n) => ({ '@type': 'Question', name: t(`faq.q${n}q`), acceptedAnswer: { '@type': 'Answer', text: t(`faq.q${n}a`) } })) }];
+---
+
+<BaseLayout locale={locale} page="faq" title={t('meta.faq.title')} description={t('meta.faq.description')} jsonLd={jsonLd}>
+  <FaqBody locale={locale} />
+</BaseLayout>

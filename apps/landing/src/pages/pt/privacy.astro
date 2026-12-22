@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegalBody from '../../components/LegalBody.astro';
+import { translator } from '../../i18n';
+import type { Locale } from '../../i18n';
+const locale: Locale = 'pt-BR';
+const t = translator(locale);
+const jsonLd: Record<string, unknown>[] = [];
+---
+
+<BaseLayout locale={locale} page="privacy" title={t('meta.privacy.title')} description={t('meta.privacy.description')} jsonLd={jsonLd}>
+  <LegalBody locale={locale} prefix="privacy" sectionCount={6} titleKey="privacy.title" />
+</BaseLayout>

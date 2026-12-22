@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "duotidy-997d4"
+  },
+  "targets": {
+    "duotidy-997d4": {
+      "hosting": {
+        "landing": [
+          "duotidy-landing"
+        ],
+        "app": [
+          "duotidy-app"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

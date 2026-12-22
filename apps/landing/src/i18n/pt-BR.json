@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "home": {
+      "title": "DuoTidy — A casa em dia, a dois",
+      "description": "DuoTidy é um app gratuito de tarefas domésticas para casais: tarefas semanais, pontos justos e ranking mensal. Instalável como PWA, funciona offline, em inglês e português."
+    },
+    "howItWorks": {
+      "title": "Como o DuoTidy funciona — tarefas da casa em seis passos",
+      "description": "Da criação da conta à coroação do vencedor do mês: como o DuoTidy divide tarefas domésticas entre duas pessoas."
+    },
+    "features": {
+      "title": "Recursos do DuoTidy — tarefas recorrentes, pontos justos, ranking mensal",
+      "description": "Tarefas semanais recorrentes, acúmulo de pendências, pontos por dificuldade, divisão ou quem completa, histórico mensal e PWA offline."
+    },
+    "faq": {
+      "title": "Perguntas frequentes — DuoTidy",
+      "description": "Respostas sobre o plano gratuito, pontuação, modo offline, idiomas, privacidade e regras de admin do DuoTidy."
+    },
+    "plans": {
+      "title": "Planos do DuoTidy — grátis hoje, recursos pagos depois",
+      "description": "O DuoTidy é gratuito durante o acesso antecipado. Veja o que o plano gratuito inclui e o que pode vir depois."
+    },
+    "privacy": {
+      "title": "Política de privacidade — DuoTidy",
+      "description": "Como o DuoTidy trata dados de conta, tarefas domésticas e analytics."
+    },
+    "terms": {
+      "title": "Termos de uso — DuoTidy",
+      "description": "Termos para usar o DuoTidy durante o acesso antecipado."
+    },
+    "guides": {
+      "title": "Guias de tarefas — DuoTidy",
+      "description": "Guias práticos para dividir tarefas domésticas com justiça e montar uma rotina semanal a dois."
+    },
+    "guideSchedule": {
+      "title": "Como montar uma rotina semanal de tarefas da casa — DuoTidy",
+      "description": "Método em seis passos para montar uma rotina semanal de tarefas que duas pessoas conseguem seguir."
+    },
+    "guideFair": {
+      "title": "Como dividir tarefas domésticas com justiça — DuoTidy",
+      "description": "Como dividir o trabalho da casa entre duas pessoas usando pontos, dificuldade e esforço visível."
+    }
+  },
+  "nav": {
+    "home": "Início",
+    "how": "Como funciona",
+    "features": "Recursos",
+    "guides": "Guias",
+    "faq": "Perguntas",
+    "plans": "Planos",
+    "openApp": "Abrir app",
+    "language": "Idioma",
+    "skip": "Ir para o conteúdo",
+    "switchTo": "English",
+    "mainLabel": "Principal"
+  },
+  "common": {
+    "goal": "Objetivo",
+    "readMore": "Ler o guia",
+    "backHome": "Voltar ao início",
+    "lastUpdated": "Última atualização: 2026-12-21",
+    "supportLink": "Abrir suporte",
+    "consentTitle": "Ajude a melhorar o DuoTidy",
+    "consentBody": "Analytics de produto opcional mostra quais páginas e recursos são usados, sem nomes de tarefas, nomes de pessoas ou e-mails. Você pode mudar essa escolha depois no Perfil do app.",
+    "consentAccept": "Permitir analytics",
+    "consentDecline": "Agora não"
+  },
+  "home": {
+    "heroTitle": "A casa em dia, a dois.",
+    "heroLead": "O DuoTidy divide as tarefas semanais da casa entre duas pessoas, pontua o esforço com justiça e elege um vencedor todo mês.",
+    "ctaPrimary": "Começar grátis",
+    "ctaSecondary": "Ver como funciona",
+    "assurances": "Grátis no acesso antecipado · Funciona offline · English e Português",
+    "pointsTitle": "Como os pontos funcionam",
+    "point1Title": "Justo por construção",
+    "point1Body": "Cada tarefa vale 6, 10, 20 ou 40 pontos. Tarefas conjuntas dividem os pontos igualmente; quem completa pode ficar com todos.",
+    "point2Title": "Nada se perde",
+    "point2Body": "A tarefa que ficou pendente aparece de novo no dia seguinte, com o rótulo de acúmulo, para a louça de segunda ser feita na terça.",
+    "point3Title": "Um ranking mensal leve",
+    "point3Body": "Os pontos do mês atual zeram no início de cada mês. Os meses anteriores guardam vencedor e pontos congelados.",
+    "howTitle": "Como funciona",
+    "step1Title": "Crie sua conta",
+    "step1Body": "Cadastre-se com e-mail e senha, confirme o e-mail e pronto.",
+    "step2Title": "Crie o grupo da casa",
+    "step2Body": "Você vira admin. Convide seu parceiro com um link único que expira em 7 dias.",
+    "step3Title": "Combinem tarefas, acompanhem pontos",
+    "step3Body": "Adicionem tarefas semanais e marquem quando concluírem. O ranking atualiza na hora.",
+    "ctaTitle": "Pronto para dividir a casa?",
+    "ctaLead": "Crie uma conta grátis, monte o grupo e convide seu parceiro em minutos.",
+    "ctaButton": "Abrir DuoTidy",
+    "colDifficulty": "Dificuldade",
+    "colPoints": "Pontos",
+    "diffEasy": "Fácil",
+    "diffMedium": "Média",
+    "diffHard": "Difícil",
+    "diffHeroic": "Heroica",
+    "scoreNote": "Tarefas conjuntas com divisão dividem igualmente — todo valor é par, então os pontos ficam inteiros.",
+    "guideRead": "Ler o guia",
+    "home": "Início",
+    "sectionsTitle": "Nesta página",
+    "published": "Publicado: 2026-12-21"
+  },
+  "howItWorks": {
+    "title": "Como o DuoTidy funciona",
+    "lead": "Seis passos de uma conta vazia até uma rotina compartilhada que se mantém visível.",
+    "step1Title": "1. Crie sua conta",
+    "step1Body": "Use e-mail e senha. Você pode redefinir a senha quando quiser e confirma o e-mail antes de entrar em um grupo.",
+    "step2Title": "2. Crie o grupo",
+    "step2Body": "Dê um nome à casa. Você vira admin: pode convidar o parceiro, aprovar ou recusar pedidos e remover um membro se precisar. O grupo tem duas pessoas.",
+    "step3Title": "3. Convide seu parceiro",
+    "step3Body": "Gere um link único que expira em 7 dias e vale um uso. Seu parceiro cria a conta, abre o link e pede para entrar. Você aprova o pedido.",
+    "step4Title": "4. Cadastre as tarefas da casa",
+    "step4Body": "Para cada tarefa escolha os dias da semana, se repete toda semana, quem é responsável (você, parceiro ou ambos), como os pontos são divididos e a dificuldade: fácil (6), média (10), difícil (20) ou heroica (40).",
+    "step5Title": "5. Conclua tarefas e ganhe pontos",
+    "step5Body": "Marque as tarefas conforme forem feitas. Tarefas pendentes de dias anteriores da mesma semana aparecem no dia seguinte para nada sumir. Os pontos usam o fuso do grupo.",
+    "step6Title": "6. Acompanhe o ranking mensal",
+    "step6Body": "O ranking mostra os pontos do mês atual ao vivo. Quando um mês novo começa, o anterior é congelado com vencedor ou empate e aparece em meses anteriores.",
+    "ctaTitle": "Experimente com seu parceiro",
+    "ctaLead": "O plano gratuito inclui tudo o que está descrito aqui.",
+    "ctaButton": "Começar grátis"
+  },
+  "features": {
+    "title": "Tudo no plano gratuito",
+    "lead": "Um app pequeno e focado em um casal, não um gerenciador de projetos para a família toda.",
+    "f1Title": "Grupo para duas pessoas",
+    "f1Body": "Um admin e um parceiro. O admin controla convites, aprovações e remoção; o membro pode sair a qualquer momento.",
+    "f2Title": "Tarefas semanais recorrentes",
+    "f2Body": "Escolha os dias da semana, faça a tarefa repetir toda semana ou deixe como única. Edite ou exclua quando quiser.",
+    "f3Title": "Acúmulo de pendências",
+    "f3Body": "Tarefas não concluídas de antes na mesma semana passam para o próximo dia. Nunca acumulam para o futuro e segunda-feira não olha para trás.",
+    "f4Title": "Pontos que fazem sentido",
+    "f4Body": "Fácil 6, média 10, difícil 20, heroica 40 pontos. Todo valor é múltiplo de dois, então tarefa compartilhada divide em pontos inteiros.",
+    "f5Title": "Divisão ou quem completa",
+    "f5Body": "Tarefas conjuntas podem dividir pontos igualmente ou dar tudo para quem concluir.",
+    "f6Title": "Histórico do ranking mensal",
+    "f6Body": "Veja os pontos do mês atual em tempo real e os vencedores e pontos congelados dos meses anteriores. Remover um membro não apaga resultados passados.",
+    "f7Title": "PWA pronto para offline",
+    "f7Body": "Instale o DuoTidy pelo navegador. O Firestore guarda dados locais e sincroniza quando a conexão volta.",
+    "f8Title": "Inglês e português",
+    "f8Body": "Toda a interface é traduzida para inglês e português do Brasil. O idioma fica salvo no aparelho e as datas usam o seu locale."
+  },
+  "faq": {
+    "title": "Perguntas frequentes",
+    "lead": "Respostas curtas sobre o produto, o plano gratuito e privacidade.",
+    "q1q": "O DuoTidy é gratuito?",
+    "q1a": "Sim. Durante o acesso antecipado todo o produto é grátis. Planos pagos podem vir depois com extras; o plano gratuito continuará útil.",
+    "q2q": "Quantas pessoas podem estar em um grupo?",
+    "q2a": "Duas: o admin que criou o grupo e um parceiro. Essa regra é aplicada pelas regras do banco.",
+    "q3q": "Como os pontos são calculados?",
+    "q3a": "A dificuldade define o valor: fácil 6, média 10, difícil 20, heroica 40. Com 'dividir' e 'ambos' responsáveis, os pontos são divididos igualmente. Com 'quem completa', só quem conclui recebe.",
+    "q4q": "O que acontece se uma tarefa não for feita no dia?",
+    "q4a": "Ela aparece no dia seguinte da mesma semana, marcada como acumulada. Não empilha para dias futuros e segunda-feira não carrega tarefas da semana anterior.",
+    "q5q": "Os pontos zeram?",
+    "q5a": "Sim, no início de cada mês pelo fuso do grupo. O mês anterior é salvo com vencedor (ou empate) e pontos congelados.",
+    "q6q": "Funciona offline?",
+    "q6a": "Sim. O DuoTidy é um PWA com shell em service worker e persistência local do Firestore. Alterações offline sincronizam quando a conexão volta.",
+    "q7q": "Quais idiomas são suportados?",
+    "q7a": "Inglês e português do Brasil, com detecção automática e seletor. As datas seguem o idioma escolhido.",
+    "q8q": "O DuoTidy vai enviar lembretes agendados?",
+    "q8a": "Não na versão de acesso antecipado. Push confiável exige um servidor e está planejado para depois. Não conte com o DuoTidy para lembretes urgentes ainda.",
+    "q9q": "Quem é o admin e o que ele pode fazer?",
+    "q9a": "Quem cria o grupo vira admin. Ele convida o parceiro, aprova ou recusa pedidos e pode remover o parceiro. O admin não pode sair sozinho; sozinho, pode excluir o grupo.",
+    "q10q": "O DuoTidy mostra anúncios ou vende meus dados?",
+    "q10a": "Sem anúncios e sem venda de dados. Analytics de produto são opcionais e consentidos, nunca incluem nomes de tarefas ou e-mails, e podem ser recusados.",
+    "q11q": "Como instalar no celular?",
+    "q11a": "Abra o app no Chrome, Safari ou Edge e escolha 'Adicionar à tela de início' ou 'Instalar app'. Ele abre como um app comum."
+  },
+  "plans": {
+    "title": "Grátis hoje, honestos sobre amanhã",
+    "lead": "Sem cartão, sem contagem regressiva de teste. O DuoTidy é grátis durante o acesso antecipado.",
+    "freeTitle": "Plano de acesso antecipado",
+    "freePrice": "Grátis",
+    "freeItems": {
+      "i1": "Grupo de duas pessoas com controles de admin",
+      "i2": "Tarefas semanais e avulsas ilimitadas",
+      "i3": "Acúmulo semanal e pontuação justa",
+      "i4": "Ranking mensal com histórico completo",
+      "i5": "PWA offline e dois idiomas"
+    },
+    "laterTitle": "O que pode vir depois",
+    "laterLead": "Ainda não vendemos nada. Se existirem planos pagos, serão extras em vez de retirar o que o plano gratuito tem hoje.",
+    "laterItems": {
+      "i1": "Lembretes push confiáveis",
+      "i2": "Mais de duas pessoas ou agendas compartilhadas",
+      "i3": "Exportação e histórico personalizado",
+      "i4": "Temas e mais idiomas"
+    },
+    "ctaTitle": "Comece no plano gratuito",
+    "ctaButton": "Criar conta"
+  },
+  "guides": {
+    "title": "Guias de tarefas",
+    "lead": "Dois guias práticos para dividir o trabalho da casa sem guardar placar na cabeça.",
+    "scheduleTitle": "Como montar uma rotina semanal de tarefas da casa",
+    "scheduleExcerpt": "Um método em seis passos para colocar tarefas recorrentes em dias específicos e os dois saberem o que acontece hoje.",
+    "fairTitle": "Como dividir tarefas domésticas com justiça entre duas pessoas",
+    "fairExcerpt": "Por que contar tarefas não basta e como os pontos por dificuldade tornam o esforço visível."
+  },
+  "guideSchedule": {
+    "title": "Como montar uma rotina semanal de tarefas da casa",
+    "lead": "Uma rotina falha quando é detalhada demais ou vaga demais. Este método a mantém pequena o bastante para seguir.",
+    "h1Title": "1. Liste toda tarefa recorrente",
+    "h1Body": "Anote o que realmente repete toda semana: louça, roupa, lixo, chão, banheiro, cozinha, mercado. Deixe reparos raros de fora; adicione como tarefa avulsa quando acontecerem.",
+    "h2Title": "2. Coloque cada tarefa em um dia",
+    "h2Body": "Distribua onde encaixa naturalmente. Lixo vai no dia antes da coleta; roupa vai quando o cesto estiver de fato cheio. Uma tarefa pode ter mais de um dia.",
+    "h3Title": "3. Marque as recorrentes como semanais",
+    "h3Body": "Marque como recorrente para uma semana perdida não quebrar a rotina. Tarefas avulsas continuam com dia próprio.",
+    "h4Title": "4. Escolha quem é responsável",
+    "h4Body": "Algumas tarefas são pessoais ('meu' ou 'parceiro'), outras são de quem chegar primeiro ('ambos'). Use 'ambos' só quando a tarefa puder dividir pontos com justiça.",
+    "h5Title": "5. Deixe pendências passarem para o dia seguinte",
+    "h5Body": "Se a louça de terça não foi feita, ela aparece na quarta marcada como acumulada. Essa regra única remove a maior parte das brigas de 'esqueci' sem criar uma parede de culpa.",
+    "h6Title": "6. Revise uma vez por mês",
+    "h6Body": "No fim do mês, olhe o histórico do ranking. Se uma pessoa está sempre na frente nas tarefas heroicas, rebalanceie dificuldade ou responsabilidade em vez de discutir esforço.",
+    "ctaTitle": "Coloque a rotina no DuoTidy",
+    "ctaButton": "Abrir o app"
+  },
+  "guideFair": {
+    "title": "Como dividir tarefas domésticas com justiça entre duas pessoas",
+    "lead": "Justo não é minutos idênticos. É quando as duas pessoas enxergam o esforço e concordam com a escala.",
+    "h1Title": "Conte esforço, não só quantidade",
+    "h1Body": "Dez tarefas pequenas e uma limpeza pesada não são a mesma carga. O DuoTidy usa quatro níveis — fácil 6, média 10, difícil 20, heroica 40 — então trabalho pesado pesa mais que recados rápidos.",
+    "h2Title": "Combinem a escala juntos",
+    "h2Body": "Os números só funcionam se os dois concordarem com o que 'difícil' significa na casa de vocês. Gastem dez minutos decidindo quais tarefas são heroicas e mantenham estável no mês.",
+    "h3Title": "Torne tarefas conjuntas realmente conjuntas",
+    "h3Body": "Para tarefas feitas juntos (cozinhar, faxina de fim de semana), use 'ambos' com 'dividir': os pontos são divididos igualmente independentemente de quem marcou. Para tarefas de uma pessoa, use 'quem completa' para valorizar a responsabilidade.",
+    "h4Title": "Torne o trabalho invisível visível",
+    "h4Body": "Planejar refeições, lembrar aniversários ou repor itens básicos também são tarefa. Adicione como recorrentes se consomem tempo, ou registre na revisão mensal.",
+    "h5Title": "Use a revisão mensal, não o placar diário",
+    "h5Body": "Pontos diários são motivação; o histórico mensal é feedback. Se o padrão mostrar uma pessoa sempre atrás, mude o plano em vez de culpar o parceiro.",
+    "ctaTitle": "Acompanhe a divisão no DuoTidy",
+    "ctaButton": "Começar grátis"
+  },
+  "privacy": {
+    "title": "Política de privacidade",
+    "s1Title": "O que coletamos",
+    "s1Body": "Dados de conta (nome, e-mail, idioma, fuso), vínculo com o grupo, tarefas da casa, registros de conclusão e fechamentos mensais. Se você aceitar, eventos de analytics de produto são enviados sem nomes de tarefas, nomes de pessoas ou e-mails.",
+    "s2Title": "Por que coletamos",
+    "s2Body": "Para manter sua conta e o grupo compartilhado, sincronizar tarefas entre aparelhos e calcular o ranking mensal. Na LGPD, a base legal é a execução do serviço e, para analytics, o seu consentimento.",
+    "s3Title": "Onde os dados ficam",
+    "s3Body": "Dados de conta e tarefas ficam no Google Firebase (Authentication e Firestore, São Paulo, Brasil). Eventos de analytics, somente após consentimento, são processados pelo PostHog na região UE.",
+    "s4Title": "O que nunca fazemos",
+    "s4Body": "Não vendemos dados pessoais, não exibimos anúncios baseados em tarefas, não enviamos nomes de tarefas ou de pessoas para analytics e não usamos session replay. O conteúdo da casa fica restrito aos dois membros pelas regras de segurança do banco.",
+    "s5Title": "Seus direitos e retenção",
+    "s5Body": "Você pode editar o perfil, trocar a senha, baixar uma exportação JSON dos seus dados e excluir a conta na tela de Perfil. Excluir a conta remove seu perfil, sua participação ou grupo solo, solicitações de entrada pendentes e o login no Firebase; o histórico mensal já fechado de um grupo compartilhado e o conteúdo mantido para o parceiro permanecem no grupo. Você também pode recusar ou retirar o consentimento de analytics a qualquer momento.",
+    "s6Title": "Contato",
+    "s6Body": "Pedidos de privacidade podem ser enviados pelo canal público de suporte abaixo ou pelo link Suporte no perfil do app."
+  },
+  "terms": {
+    "title": "Termos de uso",
+    "s1Title": "O serviço",
+    "s1Body": "O DuoTidy é uma aplicação web (PWA) para organizar tarefas domésticas entre duas pessoas. É oferecido em acesso antecipado, gratuito, com recursos que podem mudar ou ser interrompidos.",
+    "s2Title": "Sua conta",
+    "s2Body": "Você é responsável por manter sua senha segura e pelas atividades na sua conta. Não compartilhe sua conta nem use o link de convite de outra pessoa.",
+    "s3Title": "Uso aceitável",
+    "s3Body": "Use o DuoTidy para organização doméstica pessoal. Não abuse do serviço, não tente acessar outros grupos nem automatize contas para sobrecarregar o serviço.",
+    "s4Title": "Conteúdo",
+    "s4Body": "Nomes de tarefas e histórico de conclusões pertencem a você e ao seu parceiro. Você concede apenas as permissões necessárias para armazenar e sincronizar esse conteúdo no grupo.",
+    "s5Title": "Disponibilidade",
+    "s5Body": "Buscamos manter o serviço disponível, mas não garantimos operação ininterrupta durante o acesso antecipado, incluindo lembretes agendados que não fazem parte desta versão.",
+    "s6Title": "Mudanças",
+    "s6Body": "Estes termos e o plano gratuito podem mudar conforme o produto evolui. Mudanças materiais serão avisadas no app antes de valerem.",
+    "s7Title": "Contato",
+    "s7Body": "Dúvidas sobre estes termos podem ser enviadas pelo canal público de suporte abaixo."
+  },
+  "footer": {
+    "tagline": "A casa em dia, a dois.",
+    "product": "Produto",
+    "company": "Legal",
+    "how": "Como funciona",
+    "features": "Recursos",
+    "faq": "Perguntas",
+    "plans": "Planos",
+    "privacy": "Privacidade",
+    "terms": "Termos",
+    "support": "Suporte",
+    "guides": "Guias",
+    "note": "O DuoTidy é um app web em acesso antecipado. Preços e planos pagos não foram anunciados."
+  }
+}

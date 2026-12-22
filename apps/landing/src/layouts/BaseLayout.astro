@@ -1,0 +1,168 @@
+---
+import { alternateLocale, localePath, translator } from '../i18n';
+import { APP_URL, POSTHOG_HOST, POSTHOG_KEY, SUPPORT_URL } from '../env';
+import type { Locale, PageKey } from '../i18n';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { locale, page, title, description, jsonLd = [] } = Astro.props;
+const t = translator(locale);
+const other = alternateLocale(locale);
+
+const site = (Astro.site?.toString() ?? 'https://duotidy-landing.web.app').replace(/\/$/, '');
+const canonical = `${site}${localePath(locale, page)}`;
+const enUrl = `${site}${localePath('en', page)}`;
+const ptUrl = `${site}${localePath('pt-BR', page)}`;
+const altUrl = localePath(other, page);
+const appUrl = APP_URL;
+const ogImage = `${site}/og-image.png`;
+const langLabel = t('nav.switchTo');
+
+const homeHref = localePath(locale, 'home');
+const links = {
+  how: localePath(locale, 'howItWorks'),
+  features: localePath(locale, 'features'),
+  guides: localePath(locale, 'guides'),
+  faq: localePath(locale, 'faq'),
+  plans: localePath(locale, 'plans'),
+  privacy: localePath(locale, 'privacy'),
+  terms: localePath(locale, 'terms'),
+};
+const structured = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'DuoTidy',
+    url: site,
+    logo: `${site}/logo.svg`,
+    contactPoint: { '@type': 'ContactPoint', contactType: 'support', url: SUPPORT_URL },
+  },
+  ...jsonLd,
+];
+const analyticsBanner = POSTHOG_KEY
+  ? {
+      title: t('common.consentTitle'),
+      body: t('common.consentBody'),
+      accept: t('common.consentAccept'),
+      decline: t('common.consentDecline'),
+    }
+  : null;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#BE123C" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DuoTidy" />
+    <meta property="og:locale" content={locale === 'pt-BR' ? 'pt_BR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'pt-BR' ? 'en_US' : 'pt_BR'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(structured)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('nav.skip')}</a>
+    <header class="site-header">
+      <div class="wrap site-header-inner">
+        <a class="brand" href={homeHref} aria-label="DuoTidy">
+          <img src="/logo.svg" alt="" width="32" height="32" />
+          <span>DuoTidy</span>
+        </a>
+        <nav class="site-nav" aria-label={t('nav.mainLabel')}>
+          <a href={links.how}>{t('nav.how')}</a>
+          <a href={links.features}>{t('nav.features')}</a>
+          <a href={links.guides}>{t('nav.guides')}</a>
+          <a href={links.faq}>{t('nav.faq')}</a>
+          <a href={links.plans}>{t('nav.plans')}</a>
+          <a class="lang-switch" href={altUrl} hreflang={other} lang={other}>{langLabel}</a>
+          <a class="nav-cta" href={appUrl}>{t('nav.openApp')}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-tagline">{t('footer.tagline')}</p>
+            <p>{t('footer.note')}</p>
+          </div>
+          <div>
+            <h2>{t('footer.product')}</h2>
+            <ul>
+              <li><a href={links.how}>{t('footer.how')}</a></li>
+              <li><a href={links.features}>{t('footer.features')}</a></li>
+              <li><a href={links.faq}>{t('footer.faq')}</a></li>
+              <li><a href={links.plans}>{t('footer.plans')}</a></li>
+              <li><a href={links.guides}>{t('footer.guides')}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>{t('footer.company')}</h2>
+            <ul>
+              <li><a href={links.privacy}>{t('footer.privacy')}</a></li>
+              <li><a href={links.terms}>{t('footer.terms')}</a></li>
+              <li>
+                <a href={SUPPORT_URL} rel="noopener noreferrer" target="_blank">{t('footer.support')}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-note">© 2026 DuoTidy</p>
+      </div>
+    </footer>
+    {analyticsBanner && (
+      <section
+        class="consent-banner"
+        id="consent-banner"
+        role="region"
+        aria-label={analyticsBanner.title}
+        hidden
+        data-consent-title={analyticsBanner.title}
+        data-consent-body={analyticsBanner.body}
+        data-consent-accept={analyticsBanner.accept}
+        data-consent-decline={analyticsBanner.decline}
+        data-token={POSTHOG_KEY}
+        data-host={POSTHOG_HOST}
+        data-locale={locale}
+        data-page={page}
+      >
+        <p class="consent-title" id="consent-title"></p>
+        <p class="consent-body" id="consent-body"></p>
+        <div class="consent-actions">
+          <button type="button" class="btn btn-primary" id="consent-accept"></button>
+          <button type="button" class="btn btn-secondary" id="consent-decline"></button>
+        </div>
+      </section>
+    )}
+    {analyticsBanner && <script src="/analytics.js" defer></script>}
+  </body>
+</html>

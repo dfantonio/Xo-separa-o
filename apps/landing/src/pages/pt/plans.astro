@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlansBody from '../../components/PlansBody.astro';
+import { translator } from '../../i18n';
+import type { Locale } from '../../i18n';
+const locale: Locale = 'pt-BR';
+const t = translator(locale);
+const jsonLd: Record<string, unknown>[] = [];
+---
+
+<BaseLayout locale={locale} page="plans" title={t('meta.plans.title')} description={t('meta.plans.description')} jsonLd={jsonLd}>
+  <PlansBody locale={locale} />
+</BaseLayout>

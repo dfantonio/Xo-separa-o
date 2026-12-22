@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidesBody from '../../components/GuidesBody.astro';
+import { translator } from '../../i18n';
+import type { Locale } from '../../i18n';
+const locale: Locale = 'en';
+const t = translator(locale);
+const jsonLd: Record<string, unknown>[] = [];
+---
+
+<BaseLayout locale={locale} page="guides" title={t('meta.guides.title')} description={t('meta.guides.description')} jsonLd={jsonLd}>
+  <GuidesBody locale={locale} />
+</BaseLayout>

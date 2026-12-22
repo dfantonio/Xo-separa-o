@@ -1,28 +1,40 @@
-const prettier = require('eslint-config-prettier');
-const tsPlugin = require('@typescript-eslint/eslint-plugin');
-const tsParser = require('@typescript-eslint/parser');
+import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
 
-module.exports = [
+export default tseslint.config(
   {
-    files: ['**/*.ts', '**/*.tsx'],
-    languageOptions: {
-      parser: tsParser,
-      parserOptions: {
-        ecmaFeatures: { jsx: true },
-      },
-    },
-    plugins: {
-      '@typescript-eslint': tsPlugin,
-    },
+    ignores: [
+      'legacy/**',
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/.astro/**',
+      '**/*.astro',
+      'pnpm-lock.yaml',
+    ],
+  },
+  {
+    files: ['**/*.{js,mjs,cjs,ts,tsx}'],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
     rules: {
-      ...tsPlugin.configs.recommended.rules,
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
-      '@typescript-eslint/no-explicit-any': 'warn',
-      '@typescript-eslint/no-require-imports': 'off',
     },
   },
-  prettier,
   {
-    ignores: ['android/', 'node_modules/', 'babel.config.js', 'eslint.config.js'],
+    files: ['apps/app/src/**/*.tsx'],
+    ignores: ['apps/app/src/**/*.test.tsx'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'JSXText[value=/[A-Za-z]/]',
+          message: 'UI text must come from the i18n catalogs, not hardcoded JSX text.',
+        },
+        {
+          selector:
+            'JSXAttribute[name.name=/^(aria-label|placeholder|title|alt|label)$/] > Literal[value=/\\S/]',
+          message: 'User-facing attribute text must come from the i18n catalogs.',
+        },
+      ],
+    },
   },
-];
+);

@@ -1,0 +1,40 @@
+---
+import { APP_URL } from '../env';
+import type { Locale } from '../i18n';
+import { translator } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+const appUrl = APP_URL;
+---
+<section class="wrap section">
+  <h1>{t('plans.title')}</h1>
+  <p class="lead">{t('plans.lead')}</p>
+  <div class="plan-grid">
+    <div class="plan-card plan-free">
+      <h2>{t('plans.freeTitle')}</h2>
+      <p class="plan-price">{t('plans.freePrice')}</p>
+      <ul>
+        <li>{t('plans.freeItems.i1')}</li>
+        <li>{t('plans.freeItems.i2')}</li>
+        <li>{t('plans.freeItems.i3')}</li>
+        <li>{t('plans.freeItems.i4')}</li>
+        <li>{t('plans.freeItems.i5')}</li>
+      </ul>
+      <a class="btn btn-primary" href={appUrl}>{t('plans.ctaButton')}</a>
+    </div>
+    <div class="plan-card">
+      <h2>{t('plans.laterTitle')}</h2>
+      <p class="card-note">{t('plans.laterLead')}</p>
+      <ul>
+        <li>{t('plans.laterItems.i1')}</li>
+        <li>{t('plans.laterItems.i2')}</li>
+        <li>{t('plans.laterItems.i3')}</li>
+        <li>{t('plans.laterItems.i4')}</li>
+      </ul>
+    </div>
+  </div>
+</section>

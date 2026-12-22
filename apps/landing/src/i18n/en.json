@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "home": {
+      "title": "DuoTidy — Share the home, not the mental load",
+      "description": "DuoTidy is a free shared chore app for couples: weekly tasks, fair points and a monthly leaderboard. Installable as a PWA, works offline, in English and Portuguese."
+    },
+    "howItWorks": {
+      "title": "How DuoTidy works — shared chores in six steps",
+      "description": "From creating an account to crowning a monthly winner: how DuoTidy splits household tasks fairly between two people."
+    },
+    "features": {
+      "title": "DuoTidy features — recurring tasks, fair points, monthly ranking",
+      "description": "Recurring weekly chores, catch-up accumulation, difficulty-based points, split or completer scoring, monthly history and offline PWA."
+    },
+    "faq": {
+      "title": "DuoTidy FAQ — free plan, privacy, languages",
+      "description": "Answers about DuoTidy's free plan, points, offline mode, languages, privacy and group admin rules."
+    },
+    "plans": {
+      "title": "DuoTidy plans — free today, paid features later",
+      "description": "DuoTidy is free during early access. See what the free plan includes and what paid features may come later."
+    },
+    "privacy": {
+      "title": "Privacy policy — DuoTidy",
+      "description": "How DuoTidy handles account data, household tasks and analytics."
+    },
+    "terms": {
+      "title": "Terms of use — DuoTidy",
+      "description": "Terms for using DuoTidy during early access."
+    },
+    "guides": {
+      "title": "Chore guides — DuoTidy",
+      "description": "Practical guides on splitting household chores fairly and building a weekly schedule for two."
+    },
+    "guideSchedule": {
+      "title": "How to build a shared weekly chore schedule — DuoTidy",
+      "description": "A practical six-step method to build a weekly chore schedule two people actually follow."
+    },
+    "guideFair": {
+      "title": "How to split household chores fairly — DuoTidy",
+      "description": "How to divide household work fairly between two people using points, difficulty and visible effort."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "how": "How it works",
+    "features": "Features",
+    "guides": "Guides",
+    "faq": "FAQ",
+    "plans": "Plans",
+    "openApp": "Open app",
+    "language": "Language",
+    "skip": "Skip to content",
+    "switchTo": "Português",
+    "mainLabel": "Main"
+  },
+  "common": {
+    "goal": "Goal",
+    "readMore": "Read the guide",
+    "backHome": "Back to home",
+    "lastUpdated": "Last updated: 2026-12-21",
+    "supportLink": "Open support",
+    "consentTitle": "Help improve DuoTidy",
+    "consentBody": "Optional product analytics show which pages and features are used, with no task names, names or emails. You can change this choice later in the app Profile.",
+    "consentAccept": "Allow analytics",
+    "consentDecline": "No thanks"
+  },
+  "home": {
+    "heroTitle": "Home, together.",
+    "heroLead": "DuoTidy splits weekly household tasks between two people, scores the effort fairly and crowns a winner every month.",
+    "ctaPrimary": "Start free",
+    "ctaSecondary": "See how it works",
+    "assurances": "Free during early access · Works offline · English and Português",
+    "pointsTitle": "How points work",
+    "point1Title": "Fair by design",
+    "point1Body": "Each task is worth 6, 10, 20 or 40 points. Shared tasks split the points equally; the person who completes a task can take all of them.",
+    "point2Title": "Nothing gets lost",
+    "point2Body": "A task left unfinished earlier in the week shows up again the next day, with a clear label, so Monday's dishes still get done on Tuesday.",
+    "point3Title": "A friendly monthly ranking",
+    "point3Body": "Current month scores reset at the start of each month. Past months keep their winner and frozen points.",
+    "howTitle": "How it works",
+    "step1Title": "Create an account",
+    "step1Body": "Sign up with email and password, verify your email and you are in.",
+    "step2Title": "Create your home group",
+    "step2Body": "You become the admin. Invite your partner with a single link that expires in 7 days.",
+    "step3Title": "Agree on tasks, track points",
+    "step3Body": "Add recurring weekly chores and check them off. The leaderboard updates as you go.",
+    "ctaTitle": "Ready to share the home?",
+    "ctaLead": "Create a free account, set up your group and invite your partner in minutes.",
+    "ctaButton": "Open DuoTidy",
+    "colDifficulty": "Difficulty",
+    "colPoints": "Points",
+    "diffEasy": "Easy",
+    "diffMedium": "Medium",
+    "diffHard": "Hard",
+    "diffHeroic": "Heroic",
+    "scoreNote": "Shared tasks with split scoring divide equally — every value is even, so points stay whole.",
+    "guideRead": "Read the guide",
+    "home": "Home",
+    "sectionsTitle": "On this page",
+    "published": "Published: 2026-12-21"
+  },
+  "howItWorks": {
+    "title": "How DuoTidy works",
+    "lead": "Six steps from an empty account to a shared routine that keeps itself visible.",
+    "step1Title": "1. Create your account",
+    "step1Body": "Use email and password. You can reset your password at any time and verify your email before joining a group.",
+    "step2Title": "2. Create the group",
+    "step2Body": "Give your home a name. You become the admin: you can invite your partner, approve or reject join requests and remove a member if needed. The group holds two people.",
+    "step3Title": "3. Invite your partner",
+    "step3Body": "Generate a unique invite link that expires in 7 days and works once. Your partner signs up, opens the link and requests to join. You approve the request.",
+    "step4Title": "4. Add the household tasks",
+    "step4Body": "For each task choose the days of the week, whether it repeats weekly, who is responsible (you, your partner or both), how points are split and the difficulty: easy (6), medium (10), hard (20) or heroic (40).",
+    "step5Title": "5. Complete tasks and earn points",
+    "step5Body": "Tick tasks off as they are done. Unfinished tasks from earlier days of the same week stack onto the next day so nothing disappears. Points use the group's timezone.",
+    "step6Title": "6. Follow the monthly ranking",
+    "step6Body": "The leaderboard shows this month's score live. When a new month starts, the previous month is frozen with its winner, or with a tie, and shows up under past months.",
+    "ctaTitle": "Try it with your partner",
+    "ctaLead": "The free plan covers everything described here.",
+    "ctaButton": "Start free"
+  },
+  "features": {
+    "title": "Everything in the free plan",
+    "lead": "A small, focused app for one couple, not a project manager for the whole family.",
+    "f1Title": "Group for two",
+    "f1Body": "One admin and one partner. The admin controls invites, approvals and removals; a member can leave at any time.",
+    "f2Title": "Recurring weekly tasks",
+    "f2Body": "Pick weekdays, make the task repeat each week or leave it as a one-off. Edit or delete at any time.",
+    "f3Title": "Catch-up accumulation",
+    "f3Body": "Unfinished tasks from earlier in the week carry forward to the next day. They never accumulate into the future and Monday never looks back.",
+    "f4Title": "Points that make sense",
+    "f4Body": "Easy 6, medium 10, hard 20, heroic 40 points. Every score is a multiple of two, so a shared task splits into whole points.",
+    "f5Title": "Split or completer scoring",
+    "f5Body": "Shared tasks can split points equally between both people or award everything to whoever completes the task.",
+    "f6Title": "Monthly leaderboard history",
+    "f6Body": "See this month's score in real time and the winners and frozen points of previous months. Removing a member never erases past results.",
+    "f7Title": "Offline-ready PWA",
+    "f7Body": "Install DuoTidy from the browser. Firestore keeps local data and syncs changes when the connection returns.",
+    "f8Title": "English and Portuguese",
+    "f8Body": "The whole interface is translated into English and Brazilian Portuguese. Language is stored per device and dates use your locale."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "lead": "Short answers about the product, the free plan and privacy.",
+    "q1q": "Is DuoTidy free?",
+    "q1a": "Yes. During early access the whole product is free. Paid plans may come later for extras; the free plan will stay useful.",
+    "q2q": "How many people can be in a group?",
+    "q2a": "Two: the admin who created the group and one partner. That constraint is enforced by the database rules.",
+    "q3q": "How are points calculated?",
+    "q3a": "Each task difficulty sets its worth: easy 6, medium 10, hard 20, heroic 40. With 'split' and 'both' responsible, the points are divided equally. With 'completer', only the person who completes gets the points.",
+    "q4q": "What happens when a task is not done on its day?",
+    "q4a": "It carries over to the next day within the same week, marked as accumulated. It does not pile up for future days and Monday never carries tasks from the week before.",
+    "q5q": "Do points reset?",
+    "q5a": "Yes, at the start of each month using the group's timezone. The previous month is saved with its winner (or tie) and frozen scores.",
+    "q6q": "Does it work offline?",
+    "q6a": "Yes. DuoTidy is a PWA with a service worker shell and Firestore local persistence. Changes made offline sync when you are back online.",
+    "q7q": "Which languages are supported?",
+    "q7a": "English and Brazilian Portuguese, with automatic detection and a switcher. Date formatting follows the selected language.",
+    "q8q": "Will DuoTidy send scheduled reminders?",
+    "q8a": "Not in the early access version. Reliable push reminders need a server and are planned for later. Do not rely on DuoTidy for time-critical reminders yet.",
+    "q9q": "Who is the admin and what can they do?",
+    "q9a": "Whoever creates the group is the admin. They invite the partner, approve or reject join requests and can remove the partner. The admin cannot leave alone; a solo admin can delete the group.",
+    "q10q": "Does DuoTidy show ads or sell my data?",
+    "q10a": "No ads and no selling of data. Product analytics are optional and consented, never include task names or emails, and can be declined.",
+    "q11q": "How do I install it on my phone?",
+    "q11a": "Open the app in Chrome, Safari or Edge and choose 'Add to Home screen' or 'Install app'. It then opens like a regular app."
+  },
+  "plans": {
+    "title": "Free today, honest about tomorrow",
+    "lead": "No credit card, no trial countdown. DuoTidy is free while in early access.",
+    "freeTitle": "Early access plan",
+    "freePrice": "Free",
+    "freeItems": {
+      "i1": "Two-person group with admin controls",
+      "i2": "Unlimited weekly and one-off tasks",
+      "i3": "Weekly accumulation and fair scoring",
+      "i4": "Monthly leaderboard with full history",
+      "i5": "Offline PWA and two languages"
+    },
+    "laterTitle": "What may come later",
+    "laterLead": "We are not selling anything yet. If paid plans arrive, they will target extras rather than removing what the free plan has today.",
+    "laterItems": {
+      "i1": "Reliable push reminders",
+      "i2": "More than two members or shared calendars",
+      "i3": "Exports and custom history",
+      "i4": "Themes and extra languages"
+    },
+    "ctaTitle": "Start with the free plan",
+    "ctaButton": "Create account"
+  },
+  "guides": {
+    "title": "Chore guides",
+    "lead": "Two practical guides to split household work without keeping score in your head.",
+    "scheduleTitle": "How to build a shared weekly chore schedule",
+    "scheduleExcerpt": "A six-step method to put recurring chores on specific days so both people know what happens today.",
+    "fairTitle": "How to split household chores fairly between two people",
+    "fairExcerpt": "Why counting tasks is not enough, and how difficulty points make effort visible."
+  },
+  "guideSchedule": {
+    "title": "How to build a shared weekly chore schedule",
+    "lead": "A schedule fails when it is either too detailed or totally vague. This method keeps it small enough to follow.",
+    "h1Title": "1. List every recurring chore",
+    "h1Body": "Write down what actually repeats each week: dishes, laundry, trash, floors, bathroom, cooking clean-up, groceries. Leave rare repairs out; add them as one-off tasks when they happen.",
+    "h2Title": "2. Assign each chore to a day",
+    "h2Body": "Spread chores where they naturally fit. Trash goes the day before collection; laundry goes when the basket is realistically full. A task can have more than one weekday.",
+    "h3Title": "3. Make recurring chores repeat",
+    "h3Body": "Mark weekly tasks as recurring so a missed week does not break the routine. One-off tasks stay as single tasks with their own day.",
+    "h4Title": "4. Choose who is responsible",
+    "h4Body": "Some tasks are personal ('me' or 'partner'), others belong to whoever gets there first ('both'). Choose 'both' only when the task can be split fairly in points.",
+    "h5Title": "5. Let unfinished tasks carry over",
+    "h5Body": "If Tuesday's dishes are not done, they appear again on Wednesday labeled as accumulated. That single rule removes most 'I forgot' arguments without piling up a wall of guilt.",
+    "h6Title": "6. Review once a month",
+    "h6Body": "At the end of the month, look at the leaderboard history. If one person is always ahead on heroic tasks, rebalance difficulties or ownership instead of arguing about effort.",
+    "ctaTitle": "Put the schedule into DuoTidy",
+    "ctaButton": "Open the app"
+  },
+  "guideFair": {
+    "title": "How to split household chores fairly between two people",
+    "lead": "Fair does not mean identical minutes. It means both people can see the effort and agree the scale.",
+    "h1Title": "Count effort, not just task count",
+    "h1Body": "Ten small tasks and one deep cleaning are not the same load. DuoTidy uses four difficulty levels — easy 6, medium 10, hard 20, heroic 40 — so heavy work weighs more than quick errands.",
+    "h2Title": "Agree on the scale together",
+    "h2Body": "The numbers only work if both people agree what 'hard' means in their home. Spend ten minutes deciding which chores are heroic for you, then keep it stable for the month.",
+    "h3Title": "Make shared tasks truly shared",
+    "h3Body": "For tasks you do together (cooking, weekend clean-up), use 'both' with 'split': the points are divided equally regardless of who ticked the box. For tasks one person owns, use 'completer' so ownership pays off.",
+    "h4Title": "Make invisible work visible",
+    "h4Body": "Planning meals, remembering birthdays or restocking basics are tasks too. Add them as recurring chores if they consume time, or note them in your monthly review.",
+    "h5Title": "Use the monthly review, not the daily scoreboard",
+    "h5Body": "Daily scores are motivation; monthly history is feedback. If the pattern shows one person consistently behind, change the plan rather than blaming the partner.",
+    "ctaTitle": "Track the split in DuoTidy",
+    "ctaButton": "Start free"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "s1Title": "What we collect",
+    "s1Body": "Account data (name, email, language, timezone), group membership, household tasks, completion records and closed monthly snapshots. If you opt in, product analytics events are sent without task names, personal names or email addresses.",
+    "s2Title": "Why we collect it",
+    "s2Body": "To run your account and shared group, synchronise tasks across devices and produce the monthly leaderboard. Under the Brazilian LGPD, the legal basis is performance of the service and, for analytics, your consent.",
+    "s3Title": "Where data lives",
+    "s3Body": "Account and task data are stored in Google Firebase (Authentication and Firestore, São Paulo, Brazil). Analytics events, only after consent, are processed by PostHog in the EU region.",
+    "s4Title": "What we never do",
+    "s4Body": "We do not sell personal data, show ads based on tasks, send task names or user names to analytics, or use session replay. Household content is limited to the two group members by database security rules.",
+    "s5Title": "Your rights and retention",
+    "s5Body": "You can edit your profile, change your password, download a JSON export of your data and delete your account from Profile. Deleting an account removes your profile, your group membership or solo group, pending join requests and Firebase sign-in; closed monthly history already recorded for a shared group and content kept for your partner remain with that group. You can also decline or withdraw analytics consent at any time.",
+    "s6Title": "Contact",
+    "s6Body": "Privacy requests can be sent through the public support tracker linked below or from the Support link in the app profile."
+  },
+  "terms": {
+    "title": "Terms of use",
+    "s1Title": "The service",
+    "s1Body": "DuoTidy is a web application (PWA) to organise household tasks between two people. It is offered during early access, free of charge, with features that may change or be interrupted.",
+    "s2Title": "Your account",
+    "s2Body": "You are responsible for keeping your password safe and for activity under your account. Do not share your account or use someone else's invite link.",
+    "s3Title": "Acceptable use",
+    "s3Body": "Use DuoTidy for personal household organisation. Do not abuse the service, attempt to access other groups, or automate accounts to overload the service.",
+    "s4Title": "Content",
+    "s4Body": "Task names and completion history belong to you and your partner. You grant only the permissions needed to store and sync that content for your group.",
+    "s5Title": "Availability",
+    "s5Body": "We aim to keep the service available but do not guarantee uninterrupted operation during early access, including scheduled reminders which are not part of this version.",
+    "s6Title": "Changes",
+    "s6Body": "These terms and the free plan may change as the product evolves. Material changes will be announced in the app before taking effect.",
+    "s7Title": "Contact",
+    "s7Body": "Questions about these terms can be sent through the public support tracker linked below."
+  },
+  "footer": {
+    "tagline": "Home, together.",
+    "product": "Product",
+    "company": "Legal",
+    "how": "How it works",
+    "features": "Features",
+    "faq": "FAQ",
+    "plans": "Plans",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "support": "Support",
+    "guides": "Guides",
+    "note": "DuoTidy is an early-access web app. Prices and paid plans are not announced."
+  }
+}

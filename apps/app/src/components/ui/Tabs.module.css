@@ -1,0 +1,31 @@
+.tabs {
+  width: 100%;
+}
+
+.list {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.tab {
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.active {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+
+.panel {
+  padding: var(--space-4) 0;
+}

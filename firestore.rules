@@ -1,0 +1,289 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isUser(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function groupData(groupId) {
+      return get(/databases/$(database)/documents/groups/$(groupId)).data;
+    }
+
+    function isGroupMember(groupId) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/groups/$(groupId))
+        && request.auth.uid in groupData(groupId).memberUids;
+    }
+
+    function isGroupAdmin(groupId) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/groups/$(groupId))
+        && request.auth.uid in groupData(groupId).memberUids
+        && groupData(groupId).adminUid == request.auth.uid;
+    }
+
+    function validProfileFields(data) {
+      return data.keys().hasAll(['displayName', 'email', 'locale', 'timezone', 'groupId'])
+        && data.displayName is string
+        && data.email is string
+        && data.locale in ['en', 'pt-BR']
+        && data.timezone is string
+        && (data.groupId == null || data.groupId is string)
+        && (!data.keys().hasAny(['pendingJoinGroupId'])
+          || data.pendingJoinGroupId == null
+          || data.pendingJoinGroupId is string);
+    }
+
+    function validGroupShape(data) {
+      return data.keys().hasAll(['adminUid', 'memberUids', 'members', 'timezone', 'plan'])
+        && data.adminUid is string
+        && data.memberUids is list
+        && data.memberUids.size() >= 1
+        && data.memberUids.size() <= 2
+        && data.adminUid in data.memberUids
+        && data.members is map
+        && data.members.keys().hasAll(data.memberUids)
+        && data.timezone is string
+        && data.plan == 'free';
+    }
+
+    function pointsForDifficulty(difficulty) {
+      return difficulty == 'easy' ? 6
+        : difficulty == 'medium' ? 10
+        : difficulty == 'hard' ? 20
+        : difficulty == 'heroic' ? 40
+        : -1;
+    }
+
+    function validTaskShape(groupId, data) {
+      return data.keys().hasAll([
+          'name', 'days', 'recurring', 'assignedTo', 'scoringMode',
+          'difficulty', 'points', 'completedBy', 'completedAt', 'archived', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'days', 'recurring', 'assignedTo', 'scoringMode',
+          'difficulty', 'points', 'completedBy', 'completedAt', 'archived', 'createdAt'
+        ])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && data.days is list
+        && data.days.size() >= 1
+        && data.days.size() <= 7
+        && data.recurring is bool
+        && data.assignedTo is string
+        && (data.assignedTo == 'both' || data.assignedTo in groupData(groupId).memberUids)
+        && data.scoringMode in ['split', 'completer']
+        && data.difficulty in ['easy', 'medium', 'hard', 'heroic']
+        && data.points is int
+        && data.points == pointsForDifficulty(data.difficulty)
+        && (data.completedBy == null || data.completedBy in groupData(groupId).memberUids)
+        && (data.completedAt == null || data.completedAt is timestamp)
+        && data.archived is bool
+        && data.createdAt is timestamp;
+    }
+
+    function membersScoresOnlyChanged(oldData, newData) {
+      return newData.members.keys() == oldData.members.keys()
+        && newData.members.keys().hasOnly(oldData.memberUids)
+        && newData.members[oldData.memberUids[0]].diff(oldData.members[oldData.memberUids[0]]).affectedKeys().hasOnly(['score'])
+        && (
+          oldData.memberUids.size() == 1
+          || newData.members[oldData.memberUids[1]].diff(oldData.members[oldData.memberUids[1]]).affectedKeys().hasOnly(['score'])
+        );
+    }
+
+    // Profile: only the signed-in owner reads and writes their document.
+    match /users/{uid} {
+      allow read, delete: if isUser(uid);
+      allow create: if isUser(uid) && validProfileFields(request.resource.data);
+      allow update: if isUser(uid)
+        && validProfileFields(request.resource.data)
+        && request.resource.data.email == resource.data.email;
+    }
+
+    // Groups: readable by members; membership and admin fields are guarded.
+    match /groups/{groupId} {
+      allow create: if request.auth != null
+        && request.resource.data.adminUid == request.auth.uid
+        && request.resource.data.memberUids.size() == 1
+        && request.resource.data.memberUids[0] == request.auth.uid
+        && request.resource.data.plan == 'free'
+        && validGroupShape(request.resource.data)
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.groupId == null;
+
+      allow read: if request.auth != null
+        && resource != null
+        && request.auth.uid in resource.data.memberUids;
+
+      // Admin can update group metadata/scores, approve a pending request, or remove the partner.
+      allow update: if isGroupAdmin(groupId)
+        && validGroupShape(request.resource.data)
+        && request.resource.data.adminUid == resource.data.adminUid
+        && (
+          request.resource.data.memberUids == resource.data.memberUids
+          || (
+            resource.data.memberUids.size() == 1
+            && request.resource.data.memberUids.size() == 2
+            && request.resource.data.memberUids[0] == resource.data.adminUid
+            && request.resource.data.memberUids[1] != resource.data.adminUid
+            && exists(/databases/$(database)/documents/groups/$(groupId)/joinRequests/$(request.resource.data.memberUids[1]))
+            && get(/databases/$(database)/documents/groups/$(groupId)/joinRequests/$(request.resource.data.memberUids[1])).data.status == 'pending'
+            && get(/databases/$(database)/documents/groups/$(groupId)/joinRequests/$(request.resource.data.memberUids[1])).data.uid == request.resource.data.memberUids[1]
+          )
+          || (
+            resource.data.memberUids.size() == 2
+            && request.resource.data.memberUids.size() == 1
+            && request.resource.data.memberUids[0] == resource.data.adminUid
+          )
+        );
+
+      // A non-admin member may leave, removing only themselves.
+      allow update: if isGroupMember(groupId)
+        && request.auth.uid != resource.data.adminUid
+        && resource.data.memberUids.size() == 2
+        && request.resource.data.adminUid == resource.data.adminUid
+        && request.resource.data.memberUids.size() == 1
+        && request.resource.data.memberUids[0] == resource.data.adminUid
+        && validGroupShape(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids', 'members', 'updatedAt']);
+
+      // Any member can adjust scores and monthly reset bookkeeping only.
+      allow update: if isGroupMember(groupId)
+        && validGroupShape(request.resource.data)
+        && request.resource.data.adminUid == resource.data.adminUid
+        && request.resource.data.memberUids == resource.data.memberUids
+        && request.resource.data.timezone == resource.data.timezone
+        && request.resource.data.plan == resource.data.plan
+        && request.resource.data.name == resource.data.name
+        && membersScoresOnlyChanged(resource.data, request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'updatedAt', 'lastResetMonth']);
+
+      // Only a solo admin can delete the group.
+      allow delete: if isGroupAdmin(groupId) && resource.data.memberUids.size() == 1;
+
+      match /tasks/{taskId} {
+        allow read: if isGroupMember(groupId);
+
+        allow create: if isGroupMember(groupId)
+          && validTaskShape(groupId, request.resource.data)
+          && request.resource.data.completedBy == null
+          && request.resource.data.completedAt == null
+          && request.resource.data.archived == false;
+
+        allow update: if isGroupMember(groupId)
+          && validTaskShape(groupId, request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+
+        allow delete: if isGroupMember(groupId);
+      }
+
+      match /completions/{completionId} {
+        allow read: if isGroupMember(groupId);
+
+        allow create: if isGroupMember(groupId)
+          && request.resource.data.keys().hasAll(['taskId', 'weekKey', 'scheduledDay', 'by', 'at'])
+          && request.resource.data.keys().hasOnly(['taskId', 'weekKey', 'scheduledDay', 'by', 'at'])
+          && request.resource.data.taskId is string
+          && request.resource.data.weekKey is string
+          && request.resource.data.scheduledDay is int
+          && request.resource.data.scheduledDay >= 0
+          && request.resource.data.scheduledDay <= 6
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.at is timestamp
+          && completionId == request.resource.data.taskId + '__' + request.resource.data.weekKey + '__' + string(request.resource.data.scheduledDay)
+          && exists(/databases/$(database)/documents/groups/$(groupId)/tasks/$(request.resource.data.taskId));
+
+        allow update: if false;
+        allow delete: if isGroupMember(groupId);
+      }
+
+      match /monthlyResults/{month} {
+        allow read: if isGroupMember(groupId);
+
+        allow create: if isGroupMember(groupId)
+          && month.matches('^[0-9]{4}-[0-9]{2}$')
+          && request.resource.data.keys().hasAll(['month', 'members', 'winnerUids', 'tie', 'closedAt'])
+          && request.resource.data.keys().hasOnly(['month', 'members', 'winnerUids', 'tie', 'closedAt'])
+          && request.resource.data.month == month
+          && request.resource.data.members is map
+          && request.resource.data.members.keys().hasOnly(groupData(groupId).memberUids)
+          && request.resource.data.winnerUids is list
+          && request.resource.data.winnerUids.hasOnly(groupData(groupId).memberUids)
+          && request.resource.data.tie is bool
+          && request.resource.data.closedAt is timestamp;
+
+        allow update, delete: if false;
+      }
+
+      match /joinRequests/{uid} {
+        allow get: if isUser(uid) || isGroupAdmin(groupId);
+        allow list: if isGroupAdmin(groupId);
+
+        allow create: if isUser(uid)
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.status == 'pending'
+          && request.resource.data.name is string
+          && request.resource.data.name.size() >= 1
+          && request.resource.data.name.size() <= 80
+          && request.resource.data.token is string
+          && exists(/databases/$(database)/documents/invites/$(request.resource.data.token))
+          && get(/databases/$(database)/documents/invites/$(request.resource.data.token)).data.groupId == groupId
+          && get(/databases/$(database)/documents/invites/$(request.resource.data.token)).data.used == false
+          && get(/databases/$(database)/documents/invites/$(request.resource.data.token)).data.expiresAt > request.time
+          && exists(/databases/$(database)/documents/groups/$(groupId))
+          && !(request.auth.uid in groupData(groupId).memberUids)
+          && groupData(groupId).memberUids.size() < 2;
+
+        allow update: if isGroupAdmin(groupId)
+          && resource.data.status == 'pending'
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.token == resource.data.token
+          && request.resource.data.name == resource.data.name
+          && request.resource.data.status in ['approved', 'rejected'];
+
+        allow delete: if isGroupAdmin(groupId) || isUser(uid);
+      }
+    }
+
+    // Invites: admin creates/revokes; a valid unused invite is readable by signed-in users.
+    match /invites/{token} {
+      allow get: if request.auth != null
+        && (
+          resource.data.createdBy == request.auth.uid
+          || (resource.data.used == false && resource.data.expiresAt > request.time)
+        );
+
+      allow list: if request.auth != null && resource.data.createdBy == request.auth.uid;
+
+      allow create: if request.auth != null
+        && token.size() >= 22
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.groupId is string
+        && request.resource.data.inviterName is string
+        && request.resource.data.used == false
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && isGroupAdmin(request.resource.data.groupId);
+
+      allow update: if isGroupAdmin(resource.data.groupId)
+        && request.resource.data.groupId == resource.data.groupId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.expiresAt == resource.data.expiresAt
+        && request.resource.data.used is bool;
+
+      allow delete: if isGroupAdmin(resource.data.groupId);
+    }
+
+    // Everything else stays locked until its stage defines the rules.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

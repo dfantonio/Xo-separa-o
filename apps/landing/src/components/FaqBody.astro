@@ -1,0 +1,29 @@
+---
+import { APP_URL } from '../env';
+import type { Locale } from '../i18n';
+import { localePath, translator } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+const appUrl = APP_URL;
+const plansHref = localePath(locale, 'plans');
+---
+<section class="wrap section">
+  <h1>{t('faq.title')}</h1>
+  <p class="lead">{t('faq.lead')}</p>
+  <dl class="faq-list">
+    {Array.from({ length: 11 }, (_, index) => index + 1).map((n) => (
+      <div>
+        <dt>{t(`faq.q${n}q`)}</dt>
+        <dd>{t(`faq.q${n}a`)}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="actions mt-5">
+    <a class="btn btn-primary" href={appUrl}>{t('home.ctaPrimary')}</a>
+    <a href={plansHref}>{t('nav.plans')}</a>
+  </div>
+</section>

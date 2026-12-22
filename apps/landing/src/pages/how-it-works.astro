@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HowItWorksBody from '../components/HowItWorksBody.astro';
+import { translator } from '../i18n';
+import type { Locale } from '../i18n';
+const locale: Locale = 'en';
+const t = translator(locale);
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'HowTo', name: t('howItWorks.title'), description: t('howItWorks.lead'), step: Array.from({ length: 6 }, (_, i) => i + 1).map((n) => ({ '@type': 'HowToStep', name: t(`howItWorks.step${n}Title`), text: t(`howItWorks.step${n}Body`) })) }];
+---
+
+<BaseLayout locale={locale} page="howItWorks" title={t('meta.howItWorks.title')} description={t('meta.howItWorks.description')} jsonLd={jsonLd}>
+  <HowItWorksBody locale={locale} />
+</BaseLayout>

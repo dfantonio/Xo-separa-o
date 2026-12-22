@@ -1,0 +1,28 @@
+---
+import type { Locale } from '../i18n';
+import { localePath, translator } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+const scheduleHref = localePath(locale, 'guideSchedule');
+const fairHref = localePath(locale, 'guideFair');
+---
+<section class="wrap section">
+  <h1>{t('guides.title')}</h1>
+  <p class="lead">{t('guides.lead')}</p>
+  <ul class="guide-list">
+    <li>
+      <h2><a href={scheduleHref}>{t('guides.scheduleTitle')}</a></h2>
+      <p>{t('guides.scheduleExcerpt')}</p>
+      <a href={scheduleHref}>{t('home.guideRead')}</a>
+    </li>
+    <li>
+      <h2><a href={fairHref}>{t('guides.fairTitle')}</a></h2>
+      <p>{t('guides.fairExcerpt')}</p>
+      <a href={fairHref}>{t('home.guideRead')}</a>
+    </li>
+  </ul>
+</section>

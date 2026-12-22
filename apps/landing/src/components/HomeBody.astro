@@ -1,0 +1,99 @@
+---
+import { APP_URL } from '../env';
+import type { Locale } from '../i18n';
+import { localePath, translator } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translator(locale);
+const appUrl = APP_URL;
+const howHref = localePath(locale, 'howItWorks');
+const guidesHref = localePath(locale, 'guides');
+---
+<section class="wrap hero">
+  <div>
+    <h1>{t('home.heroTitle')}</h1>
+    <p class="lead">{t('home.heroLead')}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={appUrl}>{t('home.ctaPrimary')}</a>
+      <a class="btn btn-secondary" href={howHref}>{t('home.ctaSecondary')}</a>
+    </div>
+    <p class="assurance">{t('home.assurances')}</p>
+  </div>
+  <aside class="scorecard" aria-label={t('home.pointsTitle')}>
+    <h2 class="scorecard-title">{t('home.pointsTitle')}</h2>
+    <table class="points-table">
+      <thead>
+        <tr>
+          <th scope="col">{t('home.colDifficulty')}</th>
+          <th scope="col">{t('home.colPoints')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">{t('home.diffEasy')}</th><td>6</td></tr>
+        <tr><th scope="row">{t('home.diffMedium')}</th><td>10</td></tr>
+        <tr><th scope="row">{t('home.diffHard')}</th><td>20</td></tr>
+        <tr><th scope="row">{t('home.diffHeroic')}</th><td>40</td></tr>
+      </tbody>
+    </table>
+    <p class="score-note">{t('home.scoreNote')}</p>
+  </aside>
+</section>
+
+<section class="wrap section">
+  <h2>{t('home.pointsTitle')}</h2>
+  <ul class="feature-list">
+    <li>
+      <h3>{t('home.point1Title')}</h3>
+      <p>{t('home.point1Body')}</p>
+    </li>
+    <li>
+      <h3>{t('home.point2Title')}</h3>
+      <p>{t('home.point2Body')}</p>
+    </li>
+    <li>
+      <h3>{t('home.point3Title')}</h3>
+      <p>{t('home.point3Body')}</p>
+    </li>
+  </ul>
+</section>
+
+<section class="wrap section">
+  <h2>{t('home.howTitle')}</h2>
+  <ol class="steps">
+    <li>
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h3>{t('home.step1Title')}</h3>
+        <p>{t('home.step1Body')}</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">2</span>
+      <div>
+        <h3>{t('home.step2Title')}</h3>
+        <p>{t('home.step2Body')}</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-num" aria-hidden="true">3</span>
+      <div>
+        <h3>{t('home.step3Title')}</h3>
+        <p>{t('home.step3Body')}</p>
+      </div>
+    </li>
+  </ol>
+  <p class="mt-5"><a href={guidesHref}>{t('common.readMore')}</a></p>
+</section>
+
+<section class="wrap section">
+  <div class="cta-band">
+    <div>
+      <h2>{t('home.ctaTitle')}</h2>
+      <p>{t('home.ctaLead')}</p>
+    </div>
+    <a class="btn" href={appUrl}>{t('home.ctaButton')}</a>
+  </div>
+</section>
